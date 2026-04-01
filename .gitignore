@@ -1,0 +1,21 @@
+# MQL5
+*.ex5
+*.log
+*.xlsx
+*.pdf
+*.txt
+*.chm
+*.mp4
+__pycache__/
+*.pyc
+temp_chm/
+Version1_Stable/
+.agent/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
