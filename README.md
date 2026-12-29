@@ -3,19 +3,18 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![MQL5](https://img.shields.io/badge/MetaTrader-MQL5-gold.svg)](https://www.mql5.com/)
 [![TradingView](https://img.shields.io/badge/Pine%20Script-v6-blueviolet.svg)](https://www.tradingview.com/)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
-**AlgoTrader MT5** is an institutional-grade quantitative algorithmic trading framework engineered for MetaTrader 5 and TradingView. It features native MQL5 Expert Advisors, machine learning signal classifiers, ATR risk position sizing, and Python-driven backtesting harnesses for XAUUSD (Gold), EURUSD, and GBPUSD.
+**AlgoTrader MT5** is an experimental quantitative software repository for MetaTrader 5 and TradingView. The source includes MQL5/Pine scripts, Python indicator prototypes, position-sizing and backtest code. The reproducible supported path below verifies the existing pure indicators from synthetic observations; it does not start a terminal, load account settings or execute trades.
 
 ---
 
 ## 🌟 Key Features
 
-- 🏆 **Deep Neural Network EA (XAUUSD Gold)**: 9-32-16-3 feature classifier compiled natively in MQL5 for sub-millisecond execution latency.
+- 🏆 **Neural network prototype (XAUUSD)**: 9-32-16-3 classifier architecture. The Python weights are seeded random placeholders, not evidence of a trained or validated predictor. MQL5 compilation and execution are not verified here.
 - ⚡ **Dual EMA Trend & RSI Mean Reversion**: Multi-timeframe trend crossover and volatility-filtered oversold/overbought strategies.
 - 📐 **PineScript v6 SuperTrend Breakout**: TradingView strategy script for visual backtesting and webhook signals.
 - 🧮 **Dynamic ATR Position Sizing**: Calculates exact lot sizes per trade based on account balance and risk percentage limits.
-- 🚨 **Daily Drawdown Circuit Breaker**: Protects trading accounts by enforcing hard equity drawdown caps.
+- 🚨 **Drawdown checks**: source includes risk-limit logic; real account protection and broker behavior are not certified by the offline tests.
 - 📊 **Quantitative Backtester Engine**: Evaluates Sharpe ratio, profit factor, max drawdown, and win rates on historical tick data.
 
 ---
@@ -57,36 +56,29 @@
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Offline Quick Start
 
-### 1. Prerequisites
-- MetaTrader 5 Terminal (or Python simulation mode)
-- Python 3.10 or higher
+The reproducible entry point uses Python 3.10+ (the clean installation and tests here were verified on Python 3.12), a fresh virtual environment, and the numerical/display dependencies listed in `requirements.txt`. These checks use no terminal, account, API key, market connection, trained model, or broker. The MetaTrader5 package is deliberately excluded.
 
-### 2. Installation & Setup
+```bash
+git clone https://github.com/AbinashBalaraman/Algo-Trading-MT5.git
+cd Algo-Trading-MT5
+python -m venv .venv
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/AbinashBalaraman/Algo-Trading-MT5.git
-   cd Algo-Trading-MT5
-   ```
+Activate the environment (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\Activate.ps1` in Windows PowerShell), then run:
 
-2. **Install Python dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
+python -m unittest discover -s tests -p "test_offline_indicators.py" -v
+```
 
-3. **Run Backtest Audit & Execution Loop:**
-   ```bash
-   python main.py
-   ```
+The test suite imports only the existing EMA, RSI and neural feature/classifier modules. It checks warm-up, flat synthetic observations, the documented feature shape, finite arithmetic and normalized softmax values. The import guard rejects the account configuration, terminal connector, execution loop, risk manager and backtester; sockets are blocked while evaluating the mathematical fixtures. No company, instrument price, or actual transaction is involved.
 
-### 3. Deploying MQL5 Expert Advisor to MetaTrader 5
-1. Open MetaTrader 5 -> Select **File -> Open Data Folder**.
-2. Navigate to `MQL5/Experts/`.
-3. Copy `experts/Gold_Neural_EA.mq5` into `MQL5/Experts/`.
-4. Open **MetaEditor 5** (F4), open `Gold_Neural_EA.mq5`, and click **Compile** (F7).
-5. Drag and drop `Gold_Neural_EA` onto your `XAUUSD` chart in MT5 and enable **Algo Trading**.
+### Existing execution source is separate
+
+`main.py` is an account-aware execution/backtest entry point, not an offline dependency smoke test. It initializes a connector and can fetch rates according to configuration. It is intentionally not run by the setup above. The retained `mt5_connector.py`, account settings, risk rules, MQL5 Expert Advisor and TradingView script are unchanged. Live terminal connection, order handling (including paper placement), MQL5 compilation and market/backtest performance remain unverified. Installing the requirements does not authorize or enable any of these actions.
 
 ---
 
@@ -99,4 +91,4 @@ Where Contract Size for Gold (XAUUSD) is 100 oz, and SL Distance is calculated u
 ---
 
 ## 📄 License
-MIT License. Provided for quantitative research, backtesting, and algorithmic demonstration purposes.
+The earlier README stated MIT, but the reviewed tree has no LICENSE file. Confirm the intended license before redistributing. The source is described as quantitative research and algorithmic demonstration material.
